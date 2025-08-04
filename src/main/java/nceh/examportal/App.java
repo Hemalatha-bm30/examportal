@@ -26,8 +26,12 @@ public class App implements stdResult
       
       App ap=new App();
       
-      
+      ap.add();
+      ap.addExamDetails();
+      ap.delete();
+      ap.result();
       ap.update();
+      ap.dsp();
      
       
           
@@ -37,7 +41,7 @@ public class App implements stdResult
 
 		Connection con=MySqlConnection.getConnection();
 		String sqlinsert="insert into student values(?,?,?)";
-		for (int i=0;i<=2;i++) {
+		for (int i=1;i<=2;i++) {
 			System.out.println("Enter the Student details:");	
 			System.out.println("Enter the Student usn:");
 			String usn=sc.next();
@@ -124,6 +128,7 @@ public class App implements stdResult
 	}
 	@Override
 	public void update() throws ClassNotFoundException, SQLException {
+		
 		String update="update exam set usn=?, python=?, java=?, c=?, total=? where examid=?";
 		try{
 			Connection con=MySqlConnection.getConnection();
@@ -148,7 +153,9 @@ public class App implements stdResult
 		stdupdate.setInt(4,java) ;
 		stdupdate.setInt(5,c) ;
 		stdupdate.setInt(6, total);
-		stdupdate.executeUpdate();
+		
+		
+		int rowsAffected = stdupdate.executeUpdate();
 		
 		System.out.println("Student Record is updated");
 		}
